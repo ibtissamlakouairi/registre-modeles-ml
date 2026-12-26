@@ -1,0 +1,1358 @@
+{
+  "info": {
+    "_postman_id": "675c4e52-641b-4fe1-9024-40fef3d49b30",
+    "name": "Devoir 1 - Registre ML - 8089",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61035722",
+    "_collection_link": "https://go.postman.co/collection/61035722-675c4e52-641b-4fe1-9024-40fef3d49b30?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "A - Utilisateurs",
+      "item": [
+        {
+          "name": "01 - Créer Ibtissam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "if(pm.response.code===200 && r.id)pm.collectionVariables.set('userId',r.id);",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(!!r.id&&r.registerDate&&r.firstName===\"Ibtissam\")).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"miss\",\n  \"firstName\": \"Ibtissam\",\n  \"lastName\": \"Lakouairi\",\n  \"email\": \"ibtissam.{{$guid}}@example.com\",\n  \"organization\": \"INPT\",\n  \"dateOfBirth\": \"2003-05-15\",\n  \"picture\": \"https://example.com/photo.jpg\",\n  \"phone\": \"0600000000\",\n  \"location\": {\n    \"street\": \"Avenue Mohammed V\",\n    \"city\": \"Rabat\",\n    \"state\": \"Rabat\",\n    \"country\": \"Maroc\",\n    \"timezone\": \"+1:00\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Créer un second utilisateur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "if(pm.response.code===200 && r.id)pm.collectionVariables.set('authorId',r.id);",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(!!r.id&&r.id!==v('userId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Sara\",\n  \"lastName\": \"Test\",\n  \"email\": \"sara.{{$guid}}@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Liste des utilisateurs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.total>=2&&r.data.every(x=>x.id&&!x.email&&!x.location))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Fiche complète",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('userId')&&r.email&&r.location.city===\"Rabat\")).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Modifier uniquement organization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('userId')&&r.organization===\"INPT Data IA\"&&r.firstName===\"Ibtissam\"&&r.email)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organization\": \"INPT Data IA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "B - Modèles et tags",
+      "item": [
+        {
+          "name": "06 - Créer le modèle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "if(pm.response.code===200 && r.id)pm.collectionVariables.set('modelId',r.id);",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(!!r.id&&r.downloads===0&&r.publishDate&&r.owner.id===v('userId'))).to.be.true);",
+                  "",
+                  "pm.collectionVariables.set(\"modelId\", pm.response.json().id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"IrisClassifier\",\n    \"description\": \"Classification des fleurs Iris à partir des mesures de leurs pétales et sépales.\",\n    \"framework\": \"sklearn\",\n    \"version\": \"1.0.0\",\n    \"artifactUrl\": \"https://example.com/iris.pkl\",\n    \"tags\": [\n        \"iris\",\n        \"classification\"\n    ],\n    \"owner\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/models",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Liste et aperçu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.total>0&&r.data.every(x=>!x.artifactUrl&&(!x.description||x.description.length<=50)))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 - Modèle complet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('modelId')&&r.description.length>50&&r.artifactUrl)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models/{{modelId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "{{modelId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 - Modifier la version",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('modelId')&&r.version===\"1.1.0\"&&r.owner.id===v('userId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"1.1.0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/models/{{modelId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "{{modelId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 - Par propriétaire",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.data.some(x=>x.id===v('modelId'))&&r.data.every(x=>x.owner.id===v('userId')))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models/user/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "user",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 - Par tag iris",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.total>0&&r.data.every(x=>x.tags.includes('iris')))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models/tag/iris",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "tag",
+                "iris"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 - Liste des tags",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean((Array.isArray(r)?r:r.data).includes('iris'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tags"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "C - Évaluations",
+      "item": [
+        {
+          "name": "13 - Créer une évaluation par Sara",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "if(pm.response.code===200 && r.id)pm.collectionVariables.set('evaluationId',r.id);",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(!!r.id&&r.author.id===v('authorId')&&r.model===v('modelId')&&r.publishDate&&r.value===0.95)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metric\": \"accuracy\",\n  \"value\": 0.95,\n  \"datasetName\": \"Iris\",\n  \"comment\": \"Évaluation sur le jeu de test\",\n  \"author\": \"{{authorId}}\",\n  \"model\": \"{{modelId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/evaluations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 - Liste des évaluations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.total>0)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/evaluations?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 - Par modèle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.data.some(x=>x.id===v('evaluationId'))&&r.data.every(x=>x.model===v('modelId')))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/model/{{modelId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "model",
+                "{{modelId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 - Par auteur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(Array.isArray(r.data)&&r.page===1&&r.limit===10&&r.total>=r.data.length&&r.data.length<=10&&r.data.some(x=>x.id===v('evaluationId'))&&r.data.every(x=>x.author.id===v('authorId')))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/user/{{authorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "user",
+                "{{authorId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "D - Pagination et erreurs",
+      "item": [
+        {
+          "name": "17 - Page 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.page===1&&r.limit===1&&r.data.length===1&&r.total>=2)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?page=1&limit=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18 - Page 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.page===2&&r.limit===1&&r.data.length===1&&r.total>=2)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?page=2&limit=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19 - UUID invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"PARAMS_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20 - Page invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"PARAMS_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models?page=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21 - Email manquant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"BODY_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Sara\",\n  \"lastName\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22 - Framework invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"BODY_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"IrisClassifier\",\n  \"description\": \"Classification des fleurs Iris à partir des mesures de leurs pétales et sépales.\",\n  \"framework\": \"invalide\",\n  \"version\": \"1.0.0\",\n  \"artifactUrl\": \"https://example.com/iris.pkl\",\n  \"tags\": [\n    \"iris\",\n    \"classification\"\n  ],\n  \"owner\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/models",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23 - Accuracy hors limites",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"BODY_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metric\": \"accuracy\",\n  \"value\": 1.2,\n  \"datasetName\": \"Iris\",\n  \"comment\": \"Évaluation sur le jeu de test\",\n  \"author\": \"{{authorId}}\",\n  \"model\": \"{{modelId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/evaluations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24 - Email interdit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"BODY_NOT_VALID\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"interdit@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "25 - Owner interdit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Erreur BODY_NOT_VALID\", function () {",
+                  "    pm.expect(pm.response.json().error)",
+                  "        .to.eql(\"BODY_NOT_VALID\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{authorId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/models/{{modelId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "{{modelId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "26 - Utilisateur absent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"RESOURCE_NOT_FOUND\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/00000000-0000-4000-8000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "00000000-0000-4000-8000-000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "27 - Route inconnue",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"PATH_NOT_FOUND\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/route-inconnue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "route-inconnue"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "E - Suppressions de test uniquement",
+      "item": [
+        {
+          "name": "28 - Supprimer Évaluation",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('evaluationId') || pm.variables.get('evaluationId')!==pm.collectionVariables.get('evaluationId') || pm.variables.get('baseUrl')!=='http://localhost:8089') pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('evaluationId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evaluations",
+                "{{evaluationId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "29 - Supprimer Modèle",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('modelId') || pm.variables.get('modelId')!==pm.collectionVariables.get('modelId') || pm.variables.get('baseUrl')!=='http://localhost:8089') pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('modelId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models/{{modelId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "{{modelId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "30 - Supprimer Ibtissam",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('userId') || pm.variables.get('userId')!==pm.collectionVariables.get('userId') || pm.variables.get('baseUrl')!=='http://localhost:8089') pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('userId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31 - Supprimer Sara",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('authorId') || pm.variables.get('authorId')!==pm.collectionVariables.get('authorId') || pm.variables.get('baseUrl')!=='http://localhost:8089') pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(r.id===v('authorId'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{authorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{authorId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32 - Confirmer la suppression",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v=k=>pm.collectionVariables.get(k);",
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+                  "const r=pm.response.json();",
+                  "",
+                  "pm.test(\"Contrôle de la réponse\",()=>pm.expect(Boolean(JSON.stringify(r).includes(\"RESOURCE_NOT_FOUND\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8089"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "authorId",
+      "value": ""
+    },
+    {
+      "key": "modelId",
+      "value": ""
+    },
+    {
+      "key": "evaluationId",
+      "value": ""
+    }
+  ]
+}
